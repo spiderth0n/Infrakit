@@ -1,0 +1,134 @@
+{
+  "name": "infrakit",
+  "version": "0.1.0",
+  "description": "Infrastructure-as-code toolkit: list modules, plan, apply, status and destroy with OpenTofu/Terraform.",
+  "transport": "stdio",
+  "command": "python",
+  "args": [
+    "-m",
+    "infrakit.mcp_server"
+  ],
+  "env": {
+    "INFRAKIT_WORKDIR": "."
+  },
+  "tools": [
+    {
+      "name": "list_modules",
+      "description": "List reusable Infrakit modules and their variables.",
+      "parameters": []
+    },
+    {
+      "name": "plan",
+      "description": "Run plan in a directory and summarise changes. Does not change infrastructure.",
+      "parameters": [
+        {
+          "name": "path",
+          "type": "string",
+          "description": "Directory with .tf files.",
+          "required": true
+        },
+        {
+          "name": "vars",
+          "type": "object",
+          "description": "Input variables.",
+          "required": false
+        },
+        {
+          "name": "dry_run",
+          "type": "boolean",
+          "description": "Only show commands.",
+          "required": false,
+          "default": false
+        }
+      ]
+    },
+    {
+      "name": "apply",
+      "description": "Apply the configuration. Requires confirm=true.",
+      "parameters": [
+        {
+          "name": "path",
+          "type": "string",
+          "description": "Directory with .tf files.",
+          "required": true
+        },
+        {
+          "name": "confirm",
+          "type": "boolean",
+          "description": "Must be true.",
+          "required": true
+        },
+        {
+          "name": "vars",
+          "type": "object",
+          "description": "Input variables.",
+          "required": false
+        },
+        {
+          "name": "dry_run",
+          "type": "boolean",
+          "description": "Only show commands.",
+          "required": false,
+          "default": false
+        }
+      ]
+    },
+    {
+      "name": "status",
+      "description": "Show resources tracked in state.",
+      "parameters": [
+        {
+          "name": "path",
+          "type": "string",
+          "description": "Directory with .tf files.",
+          "required": true
+        },
+        {
+          "name": "dry_run",
+          "type": "boolean",
+          "description": "Only show commands.",
+          "required": false,
+          "default": false
+        }
+      ]
+    },
+    {
+      "name": "destroy",
+      "description": "Destroy all resources. Requires confirm=true.",
+      "parameters": [
+        {
+          "name": "path",
+          "type": "string",
+          "description": "Directory with .tf files.",
+          "required": true
+        },
+        {
+          "name": "confirm",
+          "type": "boolean",
+          "description": "Must be true.",
+          "required": true
+        },
+        {
+          "name": "vars",
+          "type": "object",
+          "description": "Input variables.",
+          "required": false
+        },
+        {
+          "name": "dry_run",
+          "type": "boolean",
+          "description": "Only show commands.",
+          "required": false,
+          "default": false
+        }
+      ]
+    }
+  ],
+  "permissions": [
+    "filesystem",
+    "process",
+    "network"
+  ],
+  "models": [],
+  "size_mb": 1
+}

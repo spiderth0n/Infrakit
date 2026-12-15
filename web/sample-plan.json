@@ -1,0 +1,256 @@
+{
+ "format_version": "1.2",
+ "terraform_version": "1.8.5",
+ "resource_changes": [
+  {
+   "address": "module.database.aws_db_instance.this",
+   "module_address": "module.database",
+   "mode": "managed",
+   "type": "aws_db_instance",
+   "name": "this",
+   "provider_name": "registry.opentofu.org/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "after": {
+     "engine": "postgres",
+     "engine_version": "16",
+     "identifier": "infrakit-demo-db",
+     "instance_class": "db.t4g.micro"
+    }
+   }
+  },
+  {
+   "address": "module.database.aws_db_subnet_group.this",
+   "module_address": "module.database",
+   "mode": "managed",
+   "type": "aws_db_subnet_group",
+   "name": "this",
+   "provider_name": "registry.opentofu.org/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "after": {
+     "name": "infrakit-demo-db-db"
+    }
+   }
+  },
+  {
+   "address": "module.database.aws_security_group.db",
+   "module_address": "module.database",
+   "mode": "managed",
+   "type": "aws_security_group",
+   "name": "db",
+   "provider_name": "registry.opentofu.org/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "after": {}
+   }
+  },
+  {
+   "address": "module.dns.aws_route53_record.aliases[\"www\"]",
+   "module_address": "module.dns",
+   "mode": "managed",
+   "type": "aws_route53_record",
+   "name": "aliases",
+   "index": "www",
+   "provider_name": "registry.opentofu.org/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "after": {
+     "name": "www.example.com",
+     "type": "A"
+    }
+   }
+  },
+  {
+   "address": "module.dns.aws_route53_record.records[\"api\"]",
+   "module_address": "module.dns",
+   "mode": "managed",
+   "type": "aws_route53_record",
+   "name": "records",
+   "index": "api",
+   "provider_name": "registry.opentofu.org/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "after": {
+     "name": "api.example.com",
+     "type": "A"
+    }
+   }
+  },
+  {
+   "address": "module.site.data.aws_iam_policy_document.site",
+   "module_address": "module.site",
+   "mode": "data",
+   "type": "aws_iam_policy_document",
+   "name": "site",
+   "provider_name": "registry.opentofu.org/hashicorp/aws",
+   "change": {
+    "actions": [
+     "read"
+    ],
+    "after": {}
+   },
+   "action_reason": "read_because_config_unknown"
+  },
+  {
+   "address": "module.site.aws_cloudfront_distribution.site",
+   "module_address": "module.site",
+   "mode": "managed",
+   "type": "aws_cloudfront_distribution",
+   "name": "site",
+   "provider_name": "registry.opentofu.org/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "after": {}
+   }
+  },
+  {
+   "address": "module.site.aws_cloudfront_origin_access_control.site",
+   "module_address": "module.site",
+   "mode": "managed",
+   "type": "aws_cloudfront_origin_access_control",
+   "name": "site",
+   "provider_name": "registry.opentofu.org/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "after": {
+     "name": "infrakit-demo-site-us-east-1-oac"
+    }
+   }
+  },
+  {
+   "address": "module.site.aws_s3_bucket.site",
+   "module_address": "module.site",
+   "mode": "managed",
+   "type": "aws_s3_bucket",
+   "name": "site",
+   "provider_name": "registry.opentofu.org/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "after": {
+     "bucket": "infrakit-demo-site-us-east-1"
+    }
+   }
+  },
+  {
+   "address": "module.site.aws_s3_bucket_policy.site",
+   "module_address": "module.site",
+   "mode": "managed",
+   "type": "aws_s3_bucket_policy",
+   "name": "site",
+   "provider_name": "registry.opentofu.org/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "after": {}
+   }
+  },
+  {
+   "address": "module.site.aws_s3_bucket_public_access_block.site",
+   "module_address": "module.site",
+   "mode": "managed",
+   "type": "aws_s3_bucket_public_access_block",
+   "name": "site",
+   "provider_name": "registry.opentofu.org/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "after": {}
+   }
+  },
+  {
+   "address": "module.web.aws_instance.web",
+   "module_address": "module.web",
+   "mode": "managed",
+   "type": "aws_instance",
+   "name": "web",
+   "provider_name": "registry.opentofu.org/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "after": {
+     "ami": "ami-0123456789abcdef0",
+     "instance_type": "t3.micro"
+    }
+   }
+  },
+  {
+   "address": "module.web.aws_security_group.web",
+   "module_address": "module.web",
+   "mode": "managed",
+   "type": "aws_security_group",
+   "name": "web",
+   "provider_name": "registry.opentofu.org/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "after": {}
+   }
+  }
+ ],
+ "output_changes": {
+  "database_endpoint": {
+   "actions": [
+    "create"
+   ],
+   "before": null,
+   "after_unknown": true,
+   "before_sensitive": false,
+   "after_sensitive": false
+  },
+  "dns_names": {
+   "actions": [
+    "create"
+   ],
+   "before": null,
+   "after": [
+    null,
+    null
+   ],
+   "after_unknown": [
+    true,
+    true
+   ],
+   "before_sensitive": false,
+   "after_sensitive": false
+  },
+  "site_url": {
+   "actions": [
+    "create"
+   ],
+   "before": null,
+   "after_unknown": true,
+   "before_sensitive": false,
+   "after_sensitive": false
+  },
+  "web_public_ip": {
+   "actions": [
+    "create"
+   ],
+   "before": null,
+   "after_unknown": true,
+   "before_sensitive": false,
+   "after_sensitive": false
+  }
+ }
+}

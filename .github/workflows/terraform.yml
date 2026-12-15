@@ -1,0 +1,40 @@
+name: iac
+
+# fmt, validate and plan only. Nothing is ever applied and no cloud secrets are needed:
+# the AWS example sets offline_plan=true, which skips credential/account lookups.
+on:
+  pull_request:
+    paths:
+      - "modules/**"
+      - "examples/aws/**"
+      - ".github/workflows/terraform.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  fmt-validate-plan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: opentofu/setup-opentofu@v1
+        with:
+          tofu_version: 1.8.5
+      - name: fmt
+        run: tofu fmt -check -recursive
+      - name: validate modules
+        run: |
+          for d in modules/*/; do
+            echo "::group::$d"
+            (cd "$d" && tofu init -backend=false -input=false && tofu validate)
+            echo "::endgroup::"
+          done
+      - name: validate example
+        working-directory: examples/aws
+        run: |
+          tofu init -backend=false -input=false
+          tofu validate
+      - name: plan (no credentials)
+        working-directory: examples/aws
+        run: tofu plan -input=false -lock=false -var offline_plan=true
